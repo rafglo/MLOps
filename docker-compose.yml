@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    container_name: mlops-api
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_VERSION: "0.1.0"
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped

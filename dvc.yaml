@@ -1,0 +1,57 @@
+stages:
+  prepare:
+    cmd: python -m mlops_pipeline.data
+    deps:
+      - src/mlops_pipeline/config.py
+      - src/mlops_pipeline/data.py
+      - params.yaml
+    params:
+      - data.train_file
+      - data.test_file
+      - data.feature_names_file
+      - data.test_size
+      - data.random_state
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - data/reference/feature_names.json
+
+  train:
+    cmd: python -m mlops_pipeline.train
+    deps:
+      - src/mlops_pipeline/train.py
+      - src/mlops_pipeline/config.py
+      - src/mlops_pipeline/data.py
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - params.yaml
+    params:
+      - data.train_file
+      - data.test_file
+      - data.reference_stats_file
+      - train.model_type
+      - train.random_state
+      - train.random_forest.n_estimators
+      - train.random_forest.max_depth
+      - train.logistic_regression.C
+      - train.logistic_regression.max_iter
+      - train.logistic_regression.solver
+      - model.output_path
+      - mlflow.experiment_name
+    outs:
+      - models/model.joblib
+      - data/reference/reference_stats.json
+
+  evaluate:
+    cmd: python -m mlops_pipeline.evaluate
+    deps:
+      - src/mlops_pipeline/evaluate.py
+      - src/mlops_pipeline/config.py
+      - src/mlops_pipeline/data.py
+      - src/mlops_pipeline/train.py
+      - data/processed/test.csv
+      - models/model.joblib
+      - params.yaml
+    metrics:
+      - reports/metrics.json:
+          cache: false
