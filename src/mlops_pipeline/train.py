@@ -147,7 +147,8 @@ def train_model() -> Path:
     mlflow.set_tracking_uri(mlflow_tracking_uri())
     mlflow.set_experiment(mlflow_params.get("experiment_name", "mlops-pipeline"))
 
-    with mlflow.start_run(run_name=f"train-{estimator_params['model_type']}"):
+    run_name = mlflow_params.get("run_name", f"train-{estimator_params['model_type']}")
+    with mlflow.start_run(run_name=run_name):
         mlflow.log_params(
             _flatten_params(
                 {

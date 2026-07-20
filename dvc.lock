@@ -1,0 +1,123 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m mlops_pipeline.data
+    deps:
+    - path: params.yaml
+      hash: md5
+      md5: d19e3774e91f769374323f2c08f6a752
+      size: 522
+    - path: src/mlops_pipeline/config.py
+      hash: md5
+      md5: 1cf125b046c9ff87e2f6017c30a51f0d
+      size: 1040
+    - path: src/mlops_pipeline/data.py
+      hash: md5
+      md5: 8f1eb2e1af14eaa967751e7ba4ca8b6a
+      size: 1719
+    params:
+      params.yaml:
+        data.feature_names_file: data/reference/feature_names.json
+        data.random_state: 42
+        data.test_file: data/processed/test.csv
+        data.test_size: 0.2
+        data.train_file: data/processed/train.csv
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 8aca9110f9608ceb46200c13f13279e6
+      size: 24796
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 3233f115746657988b0ba9eaa5340f87
+      size: 97652
+    - path: data/reference/feature_names.json
+      hash: md5
+      md5: 1f5bed3ff13012dda4ed3213543952ec
+      size: 755
+  train:
+    cmd: python -m mlops_pipeline.train
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 8aca9110f9608ceb46200c13f13279e6
+      size: 24796
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 3233f115746657988b0ba9eaa5340f87
+      size: 97652
+    - path: params.yaml
+      hash: md5
+      md5: d19e3774e91f769374323f2c08f6a752
+      size: 522
+    - path: src/mlops_pipeline/config.py
+      hash: md5
+      md5: 1cf125b046c9ff87e2f6017c30a51f0d
+      size: 1040
+    - path: src/mlops_pipeline/data.py
+      hash: md5
+      md5: 8f1eb2e1af14eaa967751e7ba4ca8b6a
+      size: 1719
+    - path: src/mlops_pipeline/train.py
+      hash: md5
+      md5: d463a515d687cd0124b92e7b9817f679
+      size: 6218
+    params:
+      params.yaml:
+        data.reference_stats_file: data/reference/reference_stats.json
+        data.test_file: data/processed/test.csv
+        data.train_file: data/processed/train.csv
+        mlflow.experiment_name: mlops-pipeline
+        model.output_path: models/model.joblib
+        train.logistic_regression.C: 1.0
+        train.logistic_regression.max_iter: 1000
+        train.logistic_regression.solver: lbfgs
+        train.model_type: random_forest
+        train.random_forest.max_depth:
+        train.random_forest.n_estimators: 100
+        train.random_state: 42
+    outs:
+    - path: data/reference/reference_stats.json
+      hash: md5
+      md5: 6fafb1dc20470ef25de52d21626aa543
+      size: 6777
+    - path: models/model.joblib
+      hash: md5
+      md5: 82dacc558beec9d860f1288f47b0fc56
+      size: 325113
+  evaluate:
+    cmd: python -m mlops_pipeline.evaluate
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 8aca9110f9608ceb46200c13f13279e6
+      size: 24796
+    - path: models/model.joblib
+      hash: md5
+      md5: 82dacc558beec9d860f1288f47b0fc56
+      size: 325113
+    - path: params.yaml
+      hash: md5
+      md5: d19e3774e91f769374323f2c08f6a752
+      size: 522
+    - path: src/mlops_pipeline/config.py
+      hash: md5
+      md5: 1cf125b046c9ff87e2f6017c30a51f0d
+      size: 1040
+    - path: src/mlops_pipeline/data.py
+      hash: md5
+      md5: 8f1eb2e1af14eaa967751e7ba4ca8b6a
+      size: 1719
+    - path: src/mlops_pipeline/evaluate.py
+      hash: md5
+      md5: 624a5f34591b2bface38f47f5b5bb195
+      size: 3939
+    - path: src/mlops_pipeline/train.py
+      hash: md5
+      md5: d463a515d687cd0124b92e7b9817f679
+      size: 6218
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 0dcb2a9e516e35755ac1b0bd4a8ab9fb
+      size: 302

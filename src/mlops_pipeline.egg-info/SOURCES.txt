@@ -1,0 +1,17 @@
+README.md
+pyproject.toml
+src/mlops_pipeline/__init__.py
+src/mlops_pipeline/config.py
+src/mlops_pipeline/data.py
+src/mlops_pipeline/evaluate.py
+src/mlops_pipeline/monitoring.py
+src/mlops_pipeline/predict.py
+src/mlops_pipeline/train.py
+src/mlops_pipeline.egg-info/PKG-INFO
+src/mlops_pipeline.egg-info/SOURCES.txt
+src/mlops_pipeline.egg-info/dependency_links.txt
+src/mlops_pipeline.egg-info/requires.txt
+src/mlops_pipeline.egg-info/top_level.txt
+tests/test_api.py
+tests/test_data.py
+tests/test_predict.py
